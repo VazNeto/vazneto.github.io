@@ -1,0 +1,72 @@
+{
+  "name": "Service enquiries | Offline demo",
+  "active": false,
+  "nodes": [
+    {
+      "name": "Manual demo",
+      "id": "ca923124-deab-4632-973e-963a7d3cee4b",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {}
+    },
+    {
+      "name": "Five enquiries",
+      "id": "b8b07e53-ba85-41f7-8231-62c65a219691",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        300,
+        0
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "return [[1,\"Eva\",true],[2,\"Leo\",false],[3,\"Clara\",true],[1,\"Eva\",true],[4,\"Ana\",true]].map(([id,name,ok])=>({json:{id,name,ok}}))"
+      }
+    },
+    {
+      "name": "Check permission and fit",
+      "id": "3055261c-0282-44ce-aec6-4b9c6720e23f",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        600,
+        0
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const seen=new Set();return $input.all().map(({json:x})=>{const draft=x.ok&&!seen.has(x.id)?\"Hi \"+x.name+\"! What is your deadline?\":null;seen.add(x.id);return {json:{...x,draft}}})"
+      }
+    }
+  ],
+  "connections": {
+    "Manual demo": {
+      "main": [
+        [
+          {
+            "node": "Five enquiries",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Five enquiries": {
+      "main": [
+        [
+          {
+            "node": "Check permission and fit",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

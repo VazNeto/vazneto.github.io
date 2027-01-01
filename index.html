@@ -1,0 +1,42 @@
+<!doctype html><html lang="pt"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Jair.dev | Portfólio</title><link rel="icon" href="cat.svg"><link rel="stylesheet" href="style.css">
+<style>h1{height:auto;font:900 clamp(34px,5vw,86px)/1.12 monospace;letter-spacing:-.07em}.brand{font:bold 1.4rem monospace}.icon{font-size:24px}.card{width:100%}.info{width:100%}.intro{left:var(--gutter)}.options{flex-wrap:wrap}.mini strong{overflow-wrap:anywhere}dialog{color:var(--ink)}#inside button{margin:6px 5px 6px 0}#inside input{max-width:100%}.portrait img{width:60%}@media(max-width:800px){.intro{width:90%}h1{font-size:clamp(30px,8vw,54px)}}@media(max-width:520px){.brand{font-size:1rem}}</style>
+<body><main></main><dialog><div class="bar"><span id="title"></span><button aria-label="Close" onclick="dlg.close()">✕</button></div><div id="inside"></div></dialog>
+<script>
+const $=s=>document.querySelector(s),dlg=$('dialog'),box=$('#inside'),mail='vazzneto@gmail.com';
+let en=false,paused=false,timer;
+const tr=(a,b)=>en?b:a;
+const logo='<a class="brand" href="#home"><img src="cat.svg" alt="">Jair.dev</a>';
+function render(){
+document.documentElement.lang=en?'en':'pt';
+document.title='Jair.dev | '+tr('Desenvolvimento, tradução e automação','Web development, translation and automation');
+const projects=tr('Projetos','Projects'),about=tr('Sobre mim','About me'),contact=tr('Contato','Contact');
+const cards=[[tr('Desenvolvimento web','Web development'),'Onda Studio',tr('Personalize o nome e as cores de um site para um estúdio de design fictício.','Change the name and colours of a fictional design studio website.')],[tr('Tradução','Translation')+' EN / PT-BR',tr('Palavras em contexto','Words in context'),tr('Compare o inglês e o português em telas de jogos, lojas e aplicativos.','Compare English and Portuguese in games, shops and apps.')],[tr('Automação','Automation')+' · n8n',tr('Triagem de pedidos','Enquiry routing'),tr('Veja como cinco pedidos viram três rascunhos de resposta prontos para revisão.','See how five enquiries become three reply drafts ready for review.')]];
+$('main').innerHTML=`<section class="sky" id="home"><div class="art"><img src="sky.png" alt=""></div><div class="wrap"><header>${logo}<nav><a href="#projects">${projects}</a><a href="#about">${about}</a><a href="#contact">${contact}</a></nav><div class="prefs"><div class="switch"><button aria-pressed="${!en}" onclick="en=false;render()">PT</button><button aria-pressed="${en}" onclick="en=true;render()">EN</button></div><button class="icon" aria-label="${tr('Alterar tema','Change theme')}" onclick="document.body.classList.toggle('night')">◐</button><button id="hamburger" aria-label="Menu" onclick="$('nav').classList.toggle('open')">☰</button></div></header>
+<div class="intro"><span class="status"><i></i>${tr('Disponível para projetos','Available for projects')}</span><h1>${tr('Oi, sou o Jair',"Hi, I'm Jair")}<span class="cursor">_</span></h1><p>${tr('Desenvolvo sites, crio automações e traduzo conteúdo digital entre inglês e português.','I build websites, automate tasks and translate digital content between English and Portuguese.')}</p><div class="actions"><a class="btn primary" href="#projects">${tr('Ver projetos','View projects')} ↓</a><a class="btn glass" href="#contact">${tr('Fale comigo','Get in touch')}</a></div></div></div><button class="pet" aria-label="${tr('Fazer carinho no gato','Pet the cat')}"><span></span></button></section>
+<section class="section wrap" id="projects"><h2 class="head">${projects}</h2><div class="cards">${cards.map(([tag,title,desc],i)=>`<button class="card" data-index="${i}"><span class="picture"></span><span class="info"><small>${tag}</small><strong>${title}</strong><span>${desc}</span><b>${tr('Testar demo','Try demo')} ↗</b></span></button>`).join('')}</div><p class="note">${tr('Projetos pessoais com exemplos fictícios.','Personal projects using fictional examples.')}</p></section>
+<section class="section" id="about"><div class="wrap about"><div class="portrait"><img src="cat.svg" alt=""></div><div><h2>${about}</h2><p>${tr('Sou o Jair. Falo português e inglês e gosto de entender como as coisas funcionam, do código por trás de um botão até a palavra que aparece nele.','I speak Portuguese and English. I like understanding how things work, from the code behind a button to the words on it.')}</p><p>${tr('Trabalho com páginas para pequenos negócios, automação de tarefas repetitivas e tradução de interfaces. Meu ponto de partida é entender quem vai usar o produto e o que essa pessoa precisa fazer.','I build small business websites, automate repetitive work and translate interfaces. I start with who will use the product and what they need to do.')}</p><a class="profile" href="https://profiles.wordpress.org/vazneto/">WordPress.org · @vazneto</a></div></div></section>
+<section class="section wrap" id="contact"><h2>${contact}</h2><p>${tr('Tem um projeto em mente? Me conte o que você precisa, o prazo e o orçamento previsto.','Have a project in mind? Tell me what you need, your timeline and budget.')}</p><a href="mailto:${mail}">${mail}</a><div class="actions"><a class="btn primary" href="mailto:${mail}">${tr('Enviar e-mail','Send email')}</a><button class="btn" id="copy">${tr('Copiar e-mail','Copy email')}</button></div><a class="profile" href="https://community.n8n.io/u/vazneto">n8n · @vazneto</a></section>
+<footer><div class="wrap">${logo}<button id="pause">${paused?tr('Retomar animações','Resume animations'):tr('Pausar animações','Pause animations')}</button><a href="#home">${tr('Voltar ao topo','Back to top')} ↑</a></div></footer>`;
+$('.pet').onclick=()=>{clearTimeout(timer);$('.pet span').textContent=tr('Miau! ♥','Meow! ♥');timer=setTimeout(()=>$('.pet span').textContent='',1700)};
+$('#pause').onclick=()=>{paused=document.body.classList.toggle('paused');render()};
+$('#copy').onclick=async()=>{try{await navigator.clipboard.writeText(mail);$('#copy').textContent=tr('Copiado!','Copied!')}catch{prompt('Email',mail)}};
+document.querySelectorAll('.card').forEach((el,i)=>el.onclick=()=>demo(i,cards[i][1]));
+}
+function demo(i,title){
+$('#title').textContent=title;
+if(!i){
+box.innerHTML=`<label>${tr('Nome do estúdio','Studio name')} <input maxlength="24" value="Onda Studio"></label><div class="options"></div><div class="mini"><b>01 / DESIGN</b><strong>Onda Studio</strong><span>${tr('Identidade visual e design digital','Brand identity and digital design')}</span></div>`;
+$('input').oninput=e=>$('.mini strong').textContent=e.target.value||'Onda Studio';
+options(['Coral','Mint','Lilac'],j=>$('.mini').style.background=['#ffbb5a','#85efc6','#c8aeff'][j]);
+}else if(i===1){
+box.innerHTML='<div class="options"></div><div class="translation"></div>';
+options(en?['Game','Shop','App']:['Jogo','Loja','Aplicativo'],j=>{const [a,b]=[['Resume game','Continuar jogo'],['Proceed to checkout','Finalizar compra'],['Save changes','Salvar alterações']][j];$('.translation').innerHTML='<small>EN</small><p>'+a+'</p><hr><small>PT-BR</small><p>'+b+'</p>'});
+}else{
+box.innerHTML='<p>'+tr('Cinco pedidos fictícios. A triagem verifica a autorização de contato e elimina duplicados.','Five sample enquiries. Routing checks contact permission and removes duplicates.')+'</p><button class="btn primary" id="run">'+tr('Executar','Run')+'</button><div id="results" aria-live="polite"></div><a class="profile" href="triagem.json" download>'+tr('Baixar fluxo n8n','Download n8n workflow')+'</a>';
+$('#run').onclick=()=>{const seen=new Set();$('#results').innerHTML=[[1,'Eva',true],[2,'Leo',false],[3,'Clara',true],[1,'Eva',true],[4,'Ana',true]].map(([id,name,ok])=>{const msg=!ok?tr('Sem permissão','No permission'):seen.has(id)?tr('Duplicado','Duplicate'):tr('Rascunho · Olá, '+name+'! Qual o prazo do projeto?','Draft · Hi '+name+'! What is your deadline?');seen.add(id);return '<p>'+id+' · '+msg+'</p>'}).join('')};
+}
+dlg.showModal()
+}
+function options(labels,cb){labels.forEach((v,i)=>{let b=document.createElement('button');b.textContent=v;$('.options').append(b);b.onclick=()=>{document.querySelectorAll('.options button').forEach(c=>c.setAttribute('aria-pressed',c===b));cb(i)};if(!i)b.click()})}
+render()
+</script></body></html>
